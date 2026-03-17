@@ -1,0 +1,112 @@
+/**
+ * Global CSS Reset and Base Styles
+ * Theme: warm brown & beige
+ */
+
+:root {
+  --bg:        #f5f0eb;
+  --surface:   #faf7f4;
+  --white:     #ffffff;
+  --border:    #e2d9ce;
+  --accent:    #8b7355;
+  --accent-dk: #6b5a3e;
+  --text:      #3d2f1e;
+  --text-2:    #7a6a5a;
+  --text-3:    #b5a898;
+  --hover:     #ede5d8;
+  --selected:  #e8ddd0;
+  --font:      'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+#root {
+  width: 100%;
+  height: 100vh;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-3);
+}
+
+/* Focus styles */
+input:focus,
+button:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Button hover effects */
+button:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Smooth transitions */
+* {
+  transition: all 0.15s ease;
+}
+
+/* User selection styles for better UX */
+.user-item:hover {
+  background-color: #f5f5f5 !important;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Message animations */
+.message-bubble {
+  animation: fadeIn 0.2s ease-out;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .chat-container {
+    flex-direction: column;
+  }
+  
+  .user-list {
+    width: 100% !important;
+    height: 200px;
+    order: 2;
+  }
+  
+  .chat-window {
+    order: 1;
+  }
+}
